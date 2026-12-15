@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กระเป๋าตังค์ค่าขนมม่อง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5b3a1e;--sand:#fdecd0;--sandline:#e8d2ab;--sea:#2a91cc;--cta1:#ff8a6b;--cta2:#f0533f;--wood1:#b17a42;--wood2:#8a5528;--gold:#ffd93b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Mali','Noto Sans Thai',system-ui,sans-serif;color:var(--ink);background:var(--sand)}
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.nav div{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px}
+.brand{font-weight:700;font-size:17px;color:#1d86c4;letter-spacing:.5px}.brand b{color:#f08a24}
+.nav nav{display:flex;gap:16px;font-size:14px}
+.nav a{color:#4a4a4a;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-color:#1d86c4;outline:none}
+.world{position:relative;overflow:hidden;--bgw:max(100vw,min(180vw,1100px));background:var(--sand) url(bg.webp) 50% 0/var(--bgw) auto no-repeat}
+.stage{max-width:620px;margin:0 auto;min-height:calc(100vh - 44px);position:relative;z-index:1;padding:calc(var(--bgw)*.31) 16px 130px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sign{position:relative;margin:10px auto 0;width:min(100%,290px);padding:13px 12px 9px;text-align:center;border-radius:18px;border:5px solid #5e3a1a;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(60,30,5,.22) 58px 60px),linear-gradient(var(--wood1),var(--wood2));box-shadow:0 8px 0 #4a2c12,0 14px 22px rgba(0,0,0,.28)}
+.tag{position:absolute;top:-16px;right:-10px;transform:rotate(7deg);background:#fff7e6;border:3px solid #f1c88a;border-radius:12px;padding:1px 11px;font-weight:700;font-size:13px;color:var(--ink)}
+.amt{font-weight:700;font-size:clamp(30px,9vw,44px);line-height:1.1;color:var(--gold);-webkit-text-stroke:5px #c2620c;paint-order:stroke fill;text-shadow:0 3px 0 #a14d08;white-space:nowrap}
+.amt small{font-size:.62em}
+.mood:empty{display:none}
+.mood{margin:14px 6px 0;text-align:center;font-size:15px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,60,100,.6);min-height:1.5em}
+.cta{display:block;margin:18px auto 0;width:min(100%,430px);padding:16px 20px;text-align:center;text-decoration:none;font:700 clamp(19px,5.4vw,25px)/1.2 'Mali',sans-serif;color:#fff;border-radius:999px;border:5px solid #ffd27a;background:linear-gradient(var(--cta1),var(--cta2));text-shadow:0 2px 0 rgba(150,30,10,.5);box-shadow:0 6px 0 #c23b27,0 12px 20px rgba(120,40,10,.25);transition:transform .12s,box-shadow .12s}
+.cta:hover{transform:translateY(2px);box-shadow:0 4px 0 #c23b27,0 8px 14px rgba(120,40,10,.25)}
+.cta:active{transform:translateY(5px);box-shadow:0 1px 0 #c23b27}
+.cta:focus-visible,.nav a:focus-visible{outline:3px solid #1d86c4;outline-offset:3px}
+.panel{margin-top:34px;padding:16px 10px 14px;border-radius:24px;background:rgba(255,248,232,.86);border:3px solid var(--sandline)}
+.panel h2{margin:0 0 6px 6px;font-size:20px;display:inline-block;padding:4px 16px;background:#fff7e6;border:3px solid var(--sandline);border-radius:999px}
+.next{margin:8px 6px 4px;font-size:14px;min-height:1.4em}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);align-items:end}
+.mw{height:86px;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.mw img{position:relative;z-index:1;max-width:92%;max-height:78px;filter:brightness(0) opacity(.18);transition:filter .6s}
+.mw.on img{filter:none}
+.sh{position:absolute;z-index:0;left:50%;bottom:-3px;width:70%;height:9px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(70,40,15,.32),transparent);pointer-events:none}
+.mw:not(.on) .sh{opacity:.4}
+.mw.cur img{animation:hop 1.6s ease-in-out infinite}
+.mw.cur:after{content:"Unlocked!";position:absolute;top:-4px;left:50%;transform:translateX(-50%) rotate(-5deg);font-size:11px;font-weight:700;background:#fff;border:2px solid #f1c88a;border-radius:10px;padding:0 6px;white-space:nowrap}
+.mw.last:before{content:"";position:absolute;inset:-12% -22% -4%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,90,.8),transparent);animation:glow 2.4s ease-in-out infinite}
+.mw.last.on:before{background:radial-gradient(closest-side,rgba(255,236,140,.95),rgba(255,201,60,.55) 55%,transparent)}
+.mw.last.on img{filter:drop-shadow(0 0 6px rgba(255,214,90,.9))}
+.spk{position:absolute;inset:0;z-index:2;pointer-events:none;filter:drop-shadow(0 0 3px #ffc93c)}
+.spk s{position:absolute;width:13px;height:13px;background:#fff7c9;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:tw 1.9s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(60deg);opacity:1}}
+@keyframes glow{50%{opacity:.45;transform:scale(.92)}}
+@keyframes hop{50%{transform:translateY(-6px)}}
+.tr{position:relative;height:42px;margin-top:6px}
+.tr .line{position:absolute;left:8.333%;right:8.333%;top:50%;height:10px;margin-top:-5px;border-radius:9px;background:#e3cba3}
+.tr .fill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#8fd14f,#4fb3e8,#f08a24);transition:width 1s}
+.tr .grid6{position:relative;height:100%;align-items:center;justify-items:center}
+.nd{width:34px;height:34px;border-radius:50%;background:#fff7e6;border:3px solid var(--sandline);display:grid;place-items:center}
+.nd.on{border-color:currentColor}
+.pill{justify-self:center;margin-top:4px;padding:2px 8px;border-radius:999px;font-weight:700;font-size:clamp(11px,3vw,14px);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 4px 2px}
+.slot{min-height:76px;padding:8px 6px;border-radius:18px;background:#fbefd9;border:3px solid var(--sandline);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;position:relative}
+.slot b{font-size:clamp(11px,3.1vw,14px);text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot span{font-size:clamp(18px,5.2vw,25px);font-weight:700}
+.slot i{position:absolute;top:3px;left:8px;font-size:11px;font-style:normal;opacity:.8}
+.slot.r1,.slot.r2,.slot.r3{padding-top:18px;color:#fff;border-color:#fff;box-shadow:0 0 0 3px var(--c),0 4px 10px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.r1{--c:#8e6bd9;background:linear-gradient(#9d7be8,#7d5ccf)}
+.r2{--c:#2fb5a8;background:linear-gradient(#52cdbf,#27a094)}
+.r3{--c:#ff7a59;background:linear-gradient(#ff9a7a,#f56a4a)}
+.none{grid-column:1/-1;margin:10px 0;text-align:center;font-size:14px}
+.more{display:flex;justify-content:flex-end;margin:12px 6px 0}
+.more button{font:700 14px 'Mali',sans-serif;color:#fff;background:linear-gradient(#b17a42,#8a5528);border:3px solid #e2bf86;border-radius:999px;padding:5px 16px;cursor:pointer;box-shadow:0 3px 0 #5e3a1a}
+.more button:active{transform:translateY(2px);box-shadow:0 1px 0 #5e3a1a}
+.more button:focus-visible,dialog .x:focus-visible{outline:3px solid #1d86c4;outline-offset:2px}
+dialog{border:0;padding:0;border-radius:24px;width:min(92vw,440px);background:#fff8e8;color:var(--ink);font-family:inherit;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,50,80,.5)}
+dialog .in{display:flex;flex-direction:column;max-height:80vh}
+dialog header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:3px solid var(--sandline)}
+dialog h2{margin:0;font-size:19px}
+dialog .x{font:700 14px 'Mali',sans-serif;color:var(--ink);background:#fbefd9;border:3px solid var(--sandline);border-radius:999px;padding:2px 14px;cursor:pointer}
+#all{list-style:none;margin:0;padding:6px 14px 14px;overflow:auto}
+#all li{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:9px 2px;border-bottom:2px dashed var(--sandline)}
+#all .rk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#fbefd9}
+#all .rk.t{color:#fff;background:var(--c)}
+#all .nm{font-weight:600;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#all .am{font-weight:700}
+.slot.flash{animation:fl 1.2s}
+@keyframes fl{30%{transform:scale(1.07)}}
+.about{margin-top:28px;padding:14px 18px;border-radius:20px;background:rgba(255,255,255,.7);font-size:14px;line-height:1.7}
+.about h2{font-size:17px;margin:0 0 4px}
+.about ol{margin:0;padding-left:22px}
+.status{margin-top:18px;text-align:center;font-size:12px;opacity:.75}
+.deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+.deco svg{position:absolute}
+.pl{top:calc(var(--bgw)*.28);width:clamp(96px,calc(var(--bgw)*.2),180px);height:clamp(144px,calc(var(--bgw)*.3),270px)}
+.g{width:34px;height:14px;animation:fly 4s ease-in-out infinite}
+@keyframes fly{50%{transform:translate(8px,-6px)}}
+.strip{position:relative;height:84px;margin-top:14px}
+.strip svg{position:absolute}
+.strip+.panel{margin-top:12px}
+.strip.sm{height:50px;margin-top:6px}
+.crab{animation:crab 5s ease-in-out infinite}
+@keyframes crab{50%{transform:translateX(26px)}}
+.pin{position:absolute;z-index:2;pointer-events:none}
+.waves{position:absolute;left:0;right:0;bottom:0;height:112px;z-index:2;pointer-events:none}
+.waves>svg{position:absolute;left:0;width:200%;height:96px}
+.w1{bottom:18px;animation:slide 15s linear infinite}
+.w2{bottom:0;animation:slide 9s linear infinite reverse}
+@keyframes slide{to{transform:translateX(-50%)}}
+.rider{position:absolute;left:10%;bottom:30px;width:118px;animation:bob 3s ease-in-out infinite}
+.rider img{display:block;width:100%}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-3deg)}}
+.mus{position:fixed;right:14px;bottom:14px;z-index:20;width:46px;height:46px;border-radius:50%;border:3px solid #e2bf86;background:linear-gradient(#b17a42,#8a5528);box-shadow:0 3px 0 #5e3a1a;display:grid;place-items:center;cursor:pointer;padding:0}
+.mus:active{transform:translateY(2px);box-shadow:0 1px 0 #5e3a1a}.mus:focus-visible{outline:3px solid #1d86c4;outline-offset:2px}
+.mus svg{width:22px;height:22px}.mus .off{display:none}.mus.mute .on{display:none}.mus.mute .off{display:block}
+@media (max-width:380px){.mw{height:70px}.mw img{max-height:62px}.grid6 .pill{padding:1px 5px}}
+@media (prefers-reduced-motion:reduce){.spk s{opacity:.9;transform:scale(.8)}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="star" viewBox="0 0 40 40"><path d="M20 2l5 12 13 1-10 9 3 13-11-7-11 7 3-13L2 15l13-1z" fill="#ff8a65" stroke="#e5603d" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="19" r="2" fill="#ffd0bf"/></symbol>
+<symbol id="shell" viewBox="0 0 40 36"><path d="M4 30C0 14 10 4 20 4s20 10 16 26z" fill="#ffd9c7" stroke="#e8a58a" stroke-width="2"/><path d="M20 4v26M12 7l3 23M28 7l-3 23" stroke="#e8a58a" stroke-width="2" fill="none"/></symbol>
+<symbol id="crab" viewBox="0 0 60 44"><g fill="#f0533f" stroke="#c23b27" stroke-width="2" stroke-linecap="round"><path d="M14 30l-9 6M17 34l-8 8M46 30l9 6M43 34l8 8" fill="none"/><ellipse cx="30" cy="28" rx="18" ry="12"/><circle cx="9" cy="13" r="6"/><circle cx="51" cy="13" r="6"/><path d="M13 19l6 7M47 19l-6 7" fill="none"/></g><circle cx="24" cy="18" r="4" fill="#fff"/><circle cx="36" cy="18" r="4" fill="#fff"/><circle cx="24" cy="19" r="2" fill="#333"/><circle cx="36" cy="19" r="2" fill="#333"/></symbol>
+<symbol id="board" viewBox="0 0 30 100"><path d="M15 2C26 20 28 60 15 98 2 60 4 20 15 2z" fill="var(--b,#4fb8e0)" stroke="#fff" stroke-width="3"/><path d="M15 8v84M8 52h14" stroke="#fff" stroke-width="2.5" opacity=".8"/></symbol>
+<symbol id="palm" viewBox="0 0 120 180"><path d="M62 178C60 130 66 90 76 52" fill="none" stroke="#9a6a3a" stroke-width="9" stroke-linecap="round"/><g fill="#3fa65b" stroke="#2c7d43" stroke-width="2"><path d="M76 52C60 30 30 28 8 44c22-4 40 0 68 8z"/><path d="M76 52C70 26 82 8 102 2c-12 12-14 28-26 50z"/><path d="M76 52C96 36 118 42 118 66c-10-14-26-18-42-14z"/><path d="M76 52C58 54 38 70 38 92c8-18 22-28 38-40z"/><path d="M76 52C92 60 104 80 98 98c-4-20-12-32-22-46z"/></g><circle cx="74" cy="56" r="5" fill="#7a4c22"/><circle cx="82" cy="58" r="4.5" fill="#7a4c22"/></symbol>
+<symbol id="umb" viewBox="0 0 80 90"><path d="M40 20V88" stroke="#9a6a3a" stroke-width="4"/><path d="M4 40C6 18 24 8 40 8s34 10 36 32c-8-8-18-8-24 0-6-8-18-8-24 0-6-8-16-8-24 0z" fill="#ff8a65" stroke="#e5603d" stroke-width="2"/><path d="M40 8C34 18 30 30 28 40M40 8c6 10 10 22 12 32" stroke="#fff" stroke-width="5" fill="none" opacity=".75"/></symbol>
+<symbol id="gull" viewBox="0 0 40 16"><path d="M2 12C8 2 16 2 20 10 24 2 32 2 38 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+</defs></svg>
+<header class="nav"><div>
+  <span class="brand">SURF <b>FUNDS</b></span>
+  <nav aria-label="เมนูหลัก"><a href="#home">Home</a><a href="#skins">Skins</a><a href="#leaderboard">Leaderboard</a></nav>
+</div></header>
+
+<div class="world"><div class="deco" aria-hidden="true">
+  <svg class="pl" style="left:-40px;transform:scaleX(-1)"><use href="#palm"/></svg>
+  <svg class="pl" style="right:-40px"><use href="#palm"/></svg>
+  <svg class="g" style="left:9%;top:calc(var(--bgw)*.035)"><use href="#gull"/></svg>
+  <svg class="g" style="right:8%;top:calc(var(--bgw)*.06);animation-delay:1.3s;width:26px"><use href="#gull"/></svg>
+</div>
+  <main class="stage" id="home">
+  <h1>กระเป๋าตังค์ค่าขนมม่อง</h1>
+  <div class="sign" role="group" aria-label="ยอดบริจาคปัจจุบัน">
+    <span class="tag">ยอดปัจจุบัน</span>
+    <div class="amt" id="total" aria-live="polite">0 <small>บาท</small></div>
+  </div>
+  <p class="mood" id="mood"></p>
+  <a class="cta" id="cta" href="#" target="_blank" rel="noopener">หย่อนกระปุกให้ม่อง คลิกที่นี่</a>
+  <div class="strip" aria-hidden="true">
+    <svg style="left:1%;bottom:0;width:70px;height:78px;transform:rotate(-6deg)"><use href="#umb"/></svg>
+    <svg style="left:24%;bottom:0;width:20px;height:66px;transform:rotate(-10deg);--b:#ff8a65"><use href="#board"/></svg>
+    <svg style="left:31%;bottom:0;width:20px;height:58px;transform:rotate(8deg);--b:#ffd93b"><use href="#board"/></svg>
+    <svg class="crab" style="right:22%;bottom:4px;width:54px;height:40px"><use href="#crab"/></svg>
+    <svg style="right:5%;bottom:2px;width:34px;height:34px;transform:rotate(12deg)"><use href="#star"/></svg>
+    <svg style="right:12%;bottom:22px;width:26px;height:24px"><use href="#shell"/></svg>
+  </div>
+
+  <section class="panel" id="skins" aria-labelledby="skh">
+    <h2 id="skh">Unlock Skins</h2>
+    <p class="next" id="next"></p>
+    <div class="grid6" id="mrow"></div>
+    <div class="tr"><div class="line"><div class="fill" id="fill"></div></div><div class="grid6" id="trow"></div></div>
+    <div class="grid6" id="lrow"></div>
+  </section>
+
+  <div class="strip sm" aria-hidden="true">
+    <svg style="left:14%;bottom:0;width:36px;height:36px;transform:rotate(-14deg)"><use href="#star"/></svg>
+    <svg style="right:20%;bottom:2px;width:36px;height:32px;transform:rotate(10deg)"><use href="#shell"/></svg>
+    <svg style="left:48%;bottom:0;width:18px;height:56px;transform:rotate(12deg);--b:#7bd88f"><use href="#board"/></svg>
+  </div>
+  <section class="panel" id="leaderboard" aria-labelledby="lbh">
+    <h2 id="lbh">รายชื่อผู้สนับสนุน</h2>
+    <div class="board" id="board"></div>
+    <div class="more"><button type="button" id="moreBtn" hidden>ดูเพิ่มเติม</button></div>
+  </section>
+  <div class="strip sm" aria-hidden="true">
+    <svg style="left:8%;bottom:2px;width:34px;height:30px"><use href="#shell"/></svg>
+    <svg class="crab" style="left:32%;bottom:2px;width:56px;height:41px"><use href="#crab"/></svg>
+    <svg style="right:10%;bottom:0;width:38px;height:38px;transform:rotate(16deg)"><use href="#star"/></svg>
+  </div>
+  <p class="status" id="status"></p>
+</main>
+  <div class="waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 50q150-40 300 0t300 0 300 0 300 0 300 0 300 0 300 0 300 0V120H0z" fill="#9adcf2"/></svg>
+    <div class="rider"><img alt="" src="rider.png"></div>
+    <svg class="w2" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 62q150-34 300 0t300 0 300 0 300 0 300 0 300 0 300 0 300 0V120H0z" fill="#3fa9e0"/><path d="M0 62q150-34 300 0t300 0 300 0 300 0 300 0 300 0 300 0 300 0" fill="none" stroke="#fff" stroke-width="4"/></svg>
+  </div></div>
+<dialog id="dlg" aria-labelledby="dlh"><div class="in"><header><h2 id="dlh">ผู้สนับสนุนทั้งหมด</h2><button type="button" class="x" id="dlx">ปิด</button></header><ol id="all"></ol></div></dialog>
+
+<audio id="bgm" loop preload="auto" src="Song.mp3"></audio>
+<button type="button" class="mus mute" id="mus" aria-label="เปิด/ปิดเพลง"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5" fill="#fff"/><circle cx="16.5" cy="16" r="2.5" fill="#fff"/><path class="off" d="M3 3l18 18" stroke="#ffd93b"/></svg></button>
+<script>
+(function(){const a=document.getElementById('bgm'),b=document.getElementById('mus');a.volume=.6;
+function sync(){b.classList.toggle('mute',a.paused)}
+function go(){a.play().then(sync).catch(sync)}
+b.onclick=e=>{e.stopPropagation();a.paused?go():(a.pause(),sync(),off())};
+function on(){go();off()}function off(){['pointerdown','keydown','touchend'].forEach(t=>removeEventListener(t,first,true))}
+function first(e){if(e.target===b||b.contains(e.target))return;on()}
+['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,first,true));
+a.play().then(()=>{sync();off()}).catch(sync);a.onplay=a.onpause=sync})();
+</script>
+<script>
+/* ===== ตั้งค่า (แก้ตรงนี้) ===== */
+const CONFIG={
+  API_URL:'https://script.google.com/macros/s/AKfycbz8bYdjGSqUdmMVM457gKA06idBjoeuXqcRXGD-5W99Yeg7CjjOfFsdKwfDkoDzSgisGA/exec',                       // ใส่ URL ของ Apps Script Web App (ลงท้าย /exec) เว้นว่าง = โหมดตัวอย่าง
+  FORM_URL:'https://docs.google.com/forms/d/e/1FAIpQLSerV-B-OZxoxaapwau6ui6ojjm7jhouT68S88vajWiQGRTDoQ/viewform?usp=sharing&ouid=114802523171471093536', // ลิงก์ Google Form
+  POLL_MS:15000,                    // ดึงยอดใหม่ทุกกี่มิลลิวินาที
+  MILESTONES:[1000,5000,10000,20000,30000,41150],
+  STAGES:[ // ข้อความตามจำนวนสกินที่ปลดล็อก (0-6)
+    'ม่องหิวจนผอมแล้ว ช่วยหย่อนกระปุกหน่อยนะ',
+    'ม่องเริ่มมีแรงยืนแล้ว!',
+    'ม่องได้กินข้าวมื้อแรกแล้ว ขอบคุณนะ',
+    '',
+    'ม่องวิ่งเล่นได้แล้ว!',
+    'ม่องแข็งแรงมาก อีกนิดเดียวจะอิ่มแล้ว',
+    'ม่องอิ่มเต็มที่แล้ว ขอบคุณทุกคนมาก'
+  ]
+};
+const IMG=['mong1.png','mong2.png','mong3.png','mong4.png','mong5.png','mong6.png'];
+[IMG[1],IMG[2]]=[IMG[2],IMG[1]]; // สลับม่องตัวที่ 2 กับ 3
+const COL=['#4fb8e0','#8fd14f','#5b8def','#f08a24','#e8b40f','#ef5b8b'];
+/* ===== ตัวอย่างข้อมูล (ใช้เมื่อยังไม่ใส่ API_URL) ===== */
+const DEMO={total:12000,donors:[['MYANTON_TH',100],['MOMG_LOVER',100],['SURFER_BOY',50],['SUMMER_FAN',20],['WAVE_RIDER',20],['SANDY_TOES',15],['BEACH_PUP',10],['MYANTON_TH',10],['SEA_SALT',10],['COCO_MOMO',5]].map(d=>({name:d[0],amount:d[1]}))};
+const SHOW=6; // จำนวนการ์ดที่โชว์ในกรอบ ที่เหลือดูได้ในปุ่ม "ดูเพิ่มเติม"
+
+const $=s=>document.querySelector(s), M=CONFIG.MILESTONES, fmt=n=>Number(n).toLocaleString('en-US');
+const lock=(c,open)=>`<svg viewBox="0 0 24 28" width="20" height="23" aria-hidden="true"><path d="${open?'M6 12V8a6 6 0 0 1 11.2-3':'M6 12V8a6 6 0 0 1 12 0v4'}" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/><rect x="2" y="12" width="20" height="14" rx="4" fill="${c}"/><circle cx="12" cy="18.5" r="2" fill="#fff"/></svg>`;
+M.forEach((m,i)=>{
+  $('#mrow').insertAdjacentHTML('beforeend',`<div class="mw${i===M.length-1?' last':''}" id="mw${i}"><img src="${IMG[i]}" alt="ม่องร่างที่ ${i+1}"><i class="sh" aria-hidden="true"></i>${i===M.length-1?'<span class="spk" aria-hidden="true"><s style="left:8%;top:14%"></s><s style="left:72%;top:4%;animation-delay:.5s"></s><s style="left:82%;top:52%;animation-delay:1.1s;width:10px;height:10px"></s><s style="left:20%;top:58%;animation-delay:1.5s;width:10px;height:10px"></s></span>':''}</div>`);
+  $('#trow').insertAdjacentHTML('beforeend',`<div class="nd" id="nd${i}" style="color:${COL[i]}">${lock(COL[i],false)}</div>`);
+  $('#lrow').insertAdjacentHTML('beforeend',`<span class="pill" style="background:${COL[i]}">${fmt(m)}</span>`);
+});
+$('#cta').href=CONFIG.FORM_URL;
+
+
+const dlg=$('#dlg');
+$('#moreBtn').onclick=()=>dlg.showModal();
+$('#dlx').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+let shown=0, prevNames={};
+function countTo(to){
+  const from=shown, t0=performance.now(), d=matchMedia('(prefers-reduced-motion:reduce)').matches?0:900;
+  (function step(t){
+    const k=d?Math.min(1,(t-t0)/d):1, v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));
+    $('#total').innerHTML=fmt(v)+' <small>บาท</small>';
+    if(k<1)requestAnimationFrame(step); else shown=to;
+  })(t0);
+}
+function render(total,donors){
+  const u=M.filter(m=>total>=m).length;
+  M.forEach((m,i)=>{
+    $('#mw'+i).className='mw'+(i<u?' on':'')+(i===u-1?' cur':'')+(i===M.length-1?' last':'');
+    const nd=$('#nd'+i); nd.className='nd'+(i<u?' on':''); nd.innerHTML=lock(COL[i],i<u);
+  });
+  let p=0; if(u>=1)p=(u-1)+(u<M.length?(total-M[u-1])/(M[u]-M[u-1]):1);
+  $('#fill').style.width=(p/(M.length-1)*100)+'%';
+  $('#mood').textContent=CONFIG.STAGES[u]||'';
+  $('#next').textContent=u<M.length?`อีก ${fmt(M[u]-total)} บาท ม่องจะปลดล็อกร่างที่ ${u+1}`:'ปลดล็อกครบทุกร่างแล้ว';
+  countTo(total);
+  const by={};
+  donors.forEach(d=>{const k=String(d.name||'ไม่ระบุชื่อ').trim().replace(/^@/,'');by[k]=(by[k]||0)+Number(d.amount||0)});
+  const all=Object.entries(by).sort((a,b)=>b[1]-a[1]), b=$('#board'); b.textContent='';
+  if(!all.length){const p=document.createElement('p');p.className='none';p.textContent='ยังไม่มีผู้สนับสนุน มาเป็นคนแรกเลย';b.append(p)}
+  all.slice(0,SHOW).forEach((t,i)=>{
+    const s=document.createElement('div');
+    s.className='slot'+(i<3?' r'+(i+1):'')+(Object.keys(prevNames).length&&prevNames[t[0]]!==t[1]?' flash':'');
+    if(i<3){const r=document.createElement('i');r.textContent='#'+(i+1);s.append(r)}
+    const n=document.createElement('b');n.textContent='@'+t[0];
+    const a=document.createElement('span');a.textContent=fmt(t[1])+' บาท';
+    s.append(n,a);b.append(s);
+  });
+  $('#moreBtn').hidden=!all.length;
+  const ol=$('#all'); ol.textContent='';
+  all.forEach((t,i)=>{
+    const li=document.createElement('li'), r=document.createElement('span'), n=document.createElement('span'), a=document.createElement('span');
+    r.className='rk'+(i<3?' t':''); if(i<3)r.style.setProperty('--c',['#8e6bd9','#2fb5a8','#ff7a59'][i]);
+    r.textContent=i+1; n.className='nm'; n.textContent='@'+t[0]; a.className='am'; a.textContent=fmt(t[1])+' บาท';
+    li.append(r,n,a); ol.append(li);
+  });
+  prevNames=Object.fromEntries(all);
+}
+async function load(){
+  try{
+    let data;
+    if(!CONFIG.API_URL){data=DEMO;$('#status').textContent='โหมดตัวอย่าง: ยังไม่ได้เชื่อม Google Sheet';}
+    else{
+      const r=await fetch(CONFIG.API_URL+(CONFIG.API_URL.includes('?')?'&':'?')+'t='+Date.now());
+      if(!r.ok)throw new Error(r.status);
+      data=await r.json();
+      $('#status').textContent='อัปเดตล่าสุด '+new Date().toLocaleTimeString('th-TH');
+    }
+    render(Number(data.total)||0,data.donors||[]);
+  }catch(e){
+    $('#status').textContent='เชื่อมต่อข้อมูลไม่ได้ กำลังลองใหม่ใน '+Math.round(CONFIG.POLL_MS/1000)+' วินาที';
+  }
+}
+load();
+setInterval(()=>{if(!document.hidden)load()},CONFIG.POLL_MS);
+</script>
+</body>
+</html>
