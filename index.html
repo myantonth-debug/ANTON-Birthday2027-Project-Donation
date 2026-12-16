@@ -35,8 +35,8 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .panel h2{margin:0 0 6px 6px;font-size:20px;display:inline-block;padding:4px 16px;background:#fff7e6;border:3px solid var(--sandline);border-radius:999px}
 .next{margin:8px 6px 4px;font-size:14px;min-height:1.4em}
 .grid6{display:grid;grid-template-columns:repeat(6,1fr);align-items:end}
-.mw{height:86px;display:flex;align-items:flex-end;justify-content:center;position:relative}
-.mw img{position:relative;z-index:1;max-width:92%;max-height:78px;filter:brightness(0) opacity(.18);transition:filter .6s}
+.mw{min-width:0;height:86px;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.mw img{position:relative;z-index:1;flex:none;width:auto;max-width:none;height:min(76px,14.2vw);filter:brightness(0) opacity(.18);transition:filter .6s}
 .mw.on img{filter:none}
 .sh{position:absolute;z-index:0;left:50%;bottom:-3px;width:70%;height:9px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(70,40,15,.32),transparent);pointer-events:none}
 .mw:not(.on) .sh{opacity:.4}
@@ -112,7 +112,7 @@ dialog .x{font:700 14px 'Mali',sans-serif;color:var(--ink);background:#fbefd9;bo
 .mus{position:fixed;right:14px;bottom:14px;z-index:20;width:46px;height:46px;border-radius:50%;border:3px solid #e2bf86;background:linear-gradient(#b17a42,#8a5528);box-shadow:0 3px 0 #5e3a1a;display:grid;place-items:center;cursor:pointer;padding:0}
 .mus:active{transform:translateY(2px);box-shadow:0 1px 0 #5e3a1a}.mus:focus-visible{outline:3px solid #1d86c4;outline-offset:2px}
 .mus svg{width:22px;height:22px}.mus .off{display:none}.mus.mute .on{display:none}.mus.mute .off{display:block}
-@media (max-width:380px){.mw{height:70px}.mw img{max-height:62px}.grid6 .pill{padding:1px 5px}}
+@media (max-width:380px){.mw{height:70px}.grid6 .pill{padding:1px 5px}}
 @media (prefers-reduced-motion:reduce){.spk s{opacity:.9;transform:scale(.8)}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
