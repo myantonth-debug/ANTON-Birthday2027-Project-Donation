@@ -261,7 +261,7 @@ function drawPage(){
   ALL.slice(page*BOOK.perPage,(page+1)*BOOK.perPage).forEach((d,j)=>{
     const i=page*BOOK.perPage+j, li=document.createElement('li'), r=document.createElement('span'), nm=document.createElement('span'), am=document.createElement('span');
     r.className='rk'+(i<3?' t':''); if(i<3)r.style.setProperty('--c',['#8e6bd9','#2fb5a8','#ff7a59'][i]);
-    r.textContent=i+1; nm.className='nm'; nm.textContent='@'+d[0]; am.className='am'; am.textContent=fmt(d[1])+' บาท';
+    r.textContent=i+1; nm.className='nm'; nm.textContent=d[0]; am.className='am'; am.textContent=fmt(d[1])+' บาท';
     li.append(r,nm,am); ol.append(li);
   });
   $('#pnum').textContent=(page+1)+' / '+n; $('#pprev').disabled=page<=0; $('#pnext').disabled=page>=n-1;
@@ -302,7 +302,7 @@ function render(total,donors){
     const s=document.createElement('div');
     s.className='slot'+(i<3?' r'+(i+1):'')+(Object.keys(prevNames).length&&prevNames[t[0]]!==t[1]?' flash':'');
     if(i<3){const r=document.createElement('i');r.textContent='#'+(i+1);s.append(r)}
-    const n=document.createElement('b');n.textContent='@'+t[0];
+    const n=document.createElement('b');n.textContent=t[0];
     const a=document.createElement('span');a.textContent=fmt(t[1])+' บาท';
     s.append(n,a);b.append(s);
   });
