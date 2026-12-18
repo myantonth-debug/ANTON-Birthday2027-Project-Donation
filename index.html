@@ -274,7 +274,7 @@ function drawPage(){
   ALL.slice(page*BOOK.perPage,(page+1)*BOOK.perPage).forEach((d,j)=>{
     const i=page*BOOK.perPage+j, li=document.createElement('li'), r=document.createElement('span'), nm=document.createElement('span'), am=document.createElement('span');
     r.className='rk'+(i<3?' t':''); if(i<3)r.style.setProperty('--c',['#8e6bd9','#2fb5a8','#ff7a59'][i]);
-    r.textContent=i+1; nm.className='nm'; nm.textContent='@'+d[0]; am.className='am'; am.textContent=fmt(d[1])+' บาท';
+    r.textContent=i+1; nm.className='nm'; nm.textContent=d[0]; am.className='am'; am.textContent=fmt(d[1])+' บาท';
         if(i<VIP)li.className='sc s'+(i%7);
     if(i<VIP){const v=document.createElement('em');v.className='vb';v.textContent='VVVIP';li.append(v)}
     li.append(r,nm,am); ol.append(li);
@@ -318,7 +318,7 @@ function render(total,donors){
     s.className='slot'+(i<3?' r'+(i+1):' sc s'+(i%7))+(i<VIP?' hv':'')+(Object.keys(prevNames).length&&prevNames[t[0]]!==t[1]?' flash':'');
     if(i<3){const r=document.createElement('i');r.textContent='#'+(i+1);s.append(r)}
     if(i<VIP){const v=document.createElement('em');v.className='vb';v.textContent='VVVIP';s.append(v)}
-    const n=document.createElement('b');n.textContent='@'+t[0];
+    const n=document.createElement('b');n.textContent=t[0];
     const a=document.createElement('span');a.textContent=fmt(t[1])+' บาท';
     s.append(n,a);b.append(s);
   });
