@@ -58,9 +58,18 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .pill{justify-self:center;margin-top:4px;padding:2px 8px;border-radius:999px;font-weight:700;font-size:clamp(11px,3vw,14px);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.25)}
 .board{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 4px 2px}
 .slot{min-height:76px;padding:8px 6px;border-radius:18px;background:#fbefd9;border:3px solid var(--sandline);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;position:relative}
-.slot b{font-size:clamp(11px,3.1vw,14px);text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.slot span{font-size:clamp(18px,5.2vw,25px);font-weight:700}
-.slot i{position:absolute;top:3px;left:8px;font-size:11px;font-style:normal;opacity:.8}
+.slot b{font-size:clamp(10px,2.8vw,12.5px);line-height:1.7;text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot span{font-size:clamp(18px,5.2vw,25px);line-height:1.3;font-weight:700}
+.s0{--g1:#ffe9a8;--g2:#ffd56e;--bd:#f2b83a}
+.s1{--g1:#ffd0bd;--g2:#ffa88f;--bd:#f08a6e}
+.s2{--g1:#bff1e8;--g2:#86dccf;--bd:#4cbfb0}
+.s3{--g1:#c8e9ff;--g2:#93d2f8;--bd:#58b4e8}
+.s4{--g1:#e6f8a8;--g2:#c4e66f;--bd:#9dc93d}
+.s5{--g1:#ffd0e2;--g2:#ff9fc2;--bd:#f070a0}
+.s6{--g1:#ffdcb0;--g2:#ffbf80;--bd:#f09a45}
+.sc{background:linear-gradient(var(--g1),var(--g2));border-color:var(--bd)}
+.vb{position:absolute;top:5px;right:7px;font:800 9px/1 'Mali',sans-serif;font-style:normal;letter-spacing:.05em;color:#6b3d00;background:linear-gradient(135deg,#fff3b0,#ffd23f 45%,#ffb300);border:1.5px solid #fff;border-radius:999px;padding:2px 6px;box-shadow:0 1px 3px rgba(120,70,0,.35);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.slot.hv{padding-top:20px}
 .slot.r1,.slot.r2,.slot.r3{padding-top:18px;color:#fff;border-color:#fff;box-shadow:0 0 0 3px var(--c),0 4px 10px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .r1{--c:#8e6bd9;background:linear-gradient(#9d7be8,#7d5ccf)}
 .r2{--c:#2fb5a8;background:linear-gradient(#52cdbf,#27a094)}
@@ -76,11 +85,11 @@ dialog::backdrop{background:rgba(10,50,80,.6)}
 .pgt{position:absolute;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:2.9cqw;color:#fff;white-space:nowrap;text-shadow:0 .25cqw 0 rgba(110,50,15,.6),0 0 .8cqw rgba(110,50,15,.55)}
 .pg .x{position:absolute;right:13.5%;top:9.2%;width:8cqw;height:8cqw;padding:0;border-radius:50%;border:.5cqw solid #e2bf86;background:linear-gradient(#b17a42,#8a5528);color:#fff;font:700 3.6cqw/1 'Mali',sans-serif;box-shadow:0 .5cqw 0 #5e3a1a;cursor:pointer;display:grid;place-items:center}
 .rows{position:absolute;left:13%;right:13%;top:17%;height:68%;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(10,1fr);gap:1cqw}
-.rows li{min-width:0;display:flex;align-items:center;gap:2cqw;padding:0 2.2cqw;min-height:0;background:rgba(255,255,255,.6);border:.45cqw solid #e8d2ab;border-radius:3cqw}
-.rows .rk{flex:none;width:4.8cqw;height:4.8cqw;border-radius:50%;display:grid;place-items:center;font-size:2.4cqw;font-weight:700;background:#fbefd9;border:.3cqw solid #e8d2ab}
-.rows .rk.t{color:#fff;background:var(--c);border-color:#fff}
-.rows .nm{flex:1;min-width:0;font-weight:600;font-size:3cqw;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rows .am{flex:none;font-weight:700;font-size:3.2cqw}
+.rows li{position:relative;min-width:0;display:flex;align-items:center;gap:2cqw;padding:0 2.2cqw;min-height:0;background:rgba(255,255,255,.6);border:.45cqw solid #e8d2ab;border-radius:3cqw}
+.rows li.sc{background:linear-gradient(var(--g1),var(--g2));border-color:var(--bd)}
+.rows .vb{top:-1.3cqw;right:3cqw;font-size:2cqw;padding:.35cqw 1.3cqw;border-width:.3cqw}
+.rows .nm{flex:1;min-width:0;font-weight:600;font-size:2.7cqw;line-height:1.7;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .am{flex:none;font-weight:700;font-size:3cqw}
 .pn{position:absolute;left:13%;right:13%;top:86.4%;height:6%;display:flex;align-items:center;justify-content:center;gap:4cqw;font-weight:700;font-size:3cqw}
 .pn button{width:8cqw;height:8cqw;padding:0;border-radius:50%;border:.5cqw solid #e2bf86;background:linear-gradient(#b17a42,#8a5528);color:#fff;font:700 4.2cqw/1 'Mali',sans-serif;box-shadow:0 .5cqw 0 #5e3a1a;cursor:pointer;display:grid;place-items:center}
 .pn button:disabled{opacity:.35;cursor:default}
@@ -147,7 +156,7 @@ dialog::backdrop{background:rgba(10,50,80,.6)}
     <div class="amt" id="total" aria-live="polite">0 <small>บาท</small></div>
   </div>
   <p class="mood" id="mood"></p>
-  <a class="cta" id="cta" href="#" target="_blank" rel="noopener">หย่อนกระปุกให้ม่อง คลิกที่นี่</a>
+    <a class="cta" id="cta" href="#" target="_blank" rel="noopener">หย่อนกระปุกให้ม่อง คลิกที่นี่ 👆🏻</a>
   <div class="strip" aria-hidden="true">
     <svg style="left:1%;bottom:0;width:70px;height:78px;transform:rotate(-6deg)"><use href="#umb"/></svg>
     <svg style="left:24%;bottom:0;width:20px;height:66px;transform:rotate(-10deg);--b:#ff8a65"><use href="#board"/></svg>
@@ -230,7 +239,7 @@ const IMG=[
 const COL=['#4fb8e0','#8fd14f','#5b8def','#f08a24','#e8b40f','#ef5b8b'];
 /* ===== ตัวอย่างข้อมูล (ใช้เมื่อยังไม่ใส่ API_URL) ===== */
 const DEMO={total:12000,donors:[['MYANTON_TH',100],['MOMG_LOVER',100],['SURFER_BOY',50],['SUMMER_FAN',20],['WAVE_RIDER',20],['SANDY_TOES',15],['BEACH_PUP',10],['MYANTON_TH',10],['SEA_SALT',10],['COCO_MOMO',5]].map(d=>({name:d[0],amount:d[1]}))};
-const SHOW=10; // จำนวนการ์ดที่โชว์ในกรอบ ที่เหลือดูได้ในปุ่ม "ดูเพิ่มเติม"
+const VIP=10; // จำนวนอันดับแรกที่ติดยศ VVVIP
 
 const $=s=>document.querySelector(s), M=CONFIG.MILESTONES, fmt=n=>Number(n).toLocaleString('en-US');
 const lock=(c,open)=>`<svg viewBox="0 0 24 28" width="20" height="23" aria-hidden="true"><path d="${open?'M6 12V8a6 6 0 0 1 11.2-3':'M6 12V8a6 6 0 0 1 12 0v4'}" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/><rect x="2" y="12" width="20" height="14" rx="4" fill="${c}"/><circle cx="12" cy="18.5" r="2" fill="#fff"/></svg>`;
@@ -262,6 +271,8 @@ function drawPage(){
     const i=page*BOOK.perPage+j, li=document.createElement('li'), r=document.createElement('span'), nm=document.createElement('span'), am=document.createElement('span');
     r.className='rk'+(i<3?' t':''); if(i<3)r.style.setProperty('--c',['#8e6bd9','#2fb5a8','#ff7a59'][i]);
     r.textContent=i+1; nm.className='nm'; nm.textContent=d[0]; am.className='am'; am.textContent=fmt(d[1])+' บาท';
+        li.className='sc s'+(i%7);
+    if(i<VIP){const v=document.createElement('em');v.className='vb';v.textContent='VVVIP';li.append(v)}
     li.append(r,nm,am); ol.append(li);
   });
   $('#pnum').textContent=(page+1)+' / '+n; $('#pprev').disabled=page<=0; $('#pnext').disabled=page>=n-1;
@@ -300,8 +311,8 @@ function render(total,donors){
   if(!all.length){const p=document.createElement('p');p.className='none';p.textContent='ยังไม่มีผู้สนับสนุน มาเป็นคนแรกเลย';b.append(p)}
   all.slice(0,SHOW).forEach((t,i)=>{
     const s=document.createElement('div');
-    s.className='slot'+(i<3?' r'+(i+1):'')+(Object.keys(prevNames).length&&prevNames[t[0]]!==t[1]?' flash':'');
-    if(i<3){const r=document.createElement('i');r.textContent='#'+(i+1);s.append(r)}
+        s.className='slot'+(i<3?' r'+(i+1):' sc s'+(i%7))+(i<VIP?' hv':'')+(Object.keys(prevNames).length&&prevNames[t[0]]!==t[1]?' flash':'');
+        if(i<VIP){const v=document.createElement('em');v.className='vb';v.textContent='VVVIP';s.append(v)}
     const n=document.createElement('b');n.textContent=t[0];
     const a=document.createElement('span');a.textContent=fmt(t[1])+' บาท';
     s.append(n,a);b.append(s);
